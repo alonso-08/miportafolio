@@ -43,3 +43,5 @@ npm test
 ```
 
 Revisan el modelo de predicción, que la página y la API digan lo mismo, que los enlaces internos existan y que el único teléfono publicado sea el enlace de WhatsApp.
+
+GitHub Actions las corre en cada cambio y, si pasan, publica la página.
