@@ -1,0 +1,144 @@
+{
+  "nombre": "Luis Alonso López",
+  "puesto": "Desarrollador Backend Senior",
+  "ubicacion": "Zapopan, Jalisco, México",
+  "contacto": {
+    "correo": "luis.alonsoll89@gmail.com",
+    "whatsapp": "https://wa.me/523325726091",
+    "linkedin": "https://www.linkedin.com/in/luis-alonso-l%C3%B3pez-97618680",
+    "github": "https://github.com/alonso-08"
+  },
+  "experiencia": [
+    {
+      "empresa": "Siigo",
+      "puesto": "Desarrollador Backend Senior",
+      "inicio": 2025,
+      "fin": 2026,
+      "logros": [
+        "Flujo asíncrono con AWS SQS para la exportación masiva de CFDI: cientos de miles de registros en menos de un minuto.",
+        "Optimización del cálculo de deducciones de ISR, sin consultas N+1 ni cross joins."
+      ],
+      "tecnologias": ["Python", "AWS Chalice", "AWS SQS", "PostgreSQL", "SQLAlchemy", "Pydantic", "Pytest"]
+    },
+    {
+      "empresa": "EzAudita",
+      "puesto": "Python Developer Senior",
+      "inicio": 2023,
+      "fin": 2025,
+      "logros": [
+        "Tablas particionadas en PostgreSQL para las relaciones entre CFDI.",
+        "Procesamiento por bloques en la descarga de información del SAT."
+      ],
+      "tecnologias": ["Python", "AWS Chalice", "AWS SQS", "PostgreSQL", "SQLAlchemy", "Alembic", "Pytest"]
+    },
+    {
+      "empresa": "Coppel",
+      "puesto": "Desarrollador Backend",
+      "inicio": 2022,
+      "fin": 2024,
+      "logros": [
+        "Microservicios en Python que consume la app de Coppel.",
+        "Pruebas unitarias y de integración, SonarQube y CI/CD."
+      ],
+      "tecnologias": ["Python", "Docker", "SonarQube", "CI/CD", "Git"]
+    },
+    {
+      "empresa": "Beliveo Corporation",
+      "puesto": "MIS Specialist",
+      "inicio": 2021,
+      "fin": 2022,
+      "logros": [
+        "Reportes y tableros interactivos para clientes.",
+        "Descarga de reportes web automatizada con Python y Selenium."
+      ],
+      "tecnologias": ["Python", "Pandas", "Selenium", "MySQL"]
+    },
+    {
+      "empresa": "Femsa Comercio (OXXO)",
+      "puesto": "Analista de Sistemas",
+      "inicio": 2016,
+      "fin": 2021,
+      "logros": [
+        "Primer lugar nacional en la feria de talentos por una aplicación de control de insumos, implementada en 5 centros de distribución.",
+        "Algoritmo que asigna fecha y hora a las citas de entrega de proveedores."
+      ],
+      "tecnologias": ["Python", "Django", "SQL Server", "Oracle", "JavaScript"]
+    },
+    {
+      "empresa": "Azanza y Asociados",
+      "puesto": "Analista de Tecnologías de la Información",
+      "inicio": 2014,
+      "fin": 2016,
+      "logros": ["Bolsa de trabajo de la empresa, con Python y Django."],
+      "tecnologias": ["Python", "Django"]
+    }
+  ],
+  "proyectos": [
+    {
+      "nombre": "Statifa",
+      "descripcion": "Plataforma de estadística de fútbol con motor de predicción propio y suscripciones de pago.",
+      "estado": "en producción",
+      "url": "https://statifa.com",
+      "modelos": ["Poisson", "Dixon-Coles", "ELO"],
+      "tecnologias": ["Python", "FastAPI", "PostgreSQL", "Stripe", "Angular"]
+    },
+    {
+      "nombre": "Mi Abogado Vial",
+      "descripcion": "Asistente que responde con base en documentos legales, mediante RAG.",
+      "estado": "prototipo",
+      "tecnologias": ["Python", "FastAPI", "PostgreSQL", "pgvector", "LangChain", "Gemini", "Angular"]
+    },
+    {
+      "nombre": "Mi Boda",
+      "descripcion": "Invitación digital y gestión de 200 invitados por WhatsApp.",
+      "estado": "usado en 2023",
+      "tecnologias": ["Python", "Flask", "FastAPI", "PostgreSQL", "MongoDB", "WhatsApp Cloud API"]
+    }
+  ],
+  "sistemas": [
+    {
+      "nombre": "Control de insumos",
+      "empresa": "Femsa Comercio (OXXO)",
+      "descripcion": "Inventario, solicitudes, proveedores y órdenes de compra en un solo lugar, con alerta cuando un insumo baja de su mínimo. Reemplazó un control que se llevaba a mano.",
+      "tecnologias": ["Python", "Django", "JavaScript", "SQL Server"]
+    },
+    {
+      "nombre": "Citas automáticas para proveedores",
+      "empresa": "Femsa Comercio (OXXO)",
+      "descripcion": "Un algoritmo encuentra fecha y hora para cada entrega y la asigna a un muelle. Lee y escribe en dos bases de datos distintas.",
+      "tecnologias": ["Python", "Django", "SQL Server", "Oracle"]
+    },
+    {
+      "nombre": "Registro de accidentes",
+      "empresa": "Femsa Comercio (OXXO)",
+      "descripcion": "Registro de accidentes e incidentes laborales, con un tablero de estadísticas por área y salida a Excel.",
+      "tecnologias": ["Python", "Django", "JavaScript"]
+    },
+    {
+      "nombre": "Utilerías del centro de distribución",
+      "empresa": "Femsa Comercio (OXXO)",
+      "descripcion": "Portal interno para registrar la operación y consultarla en tiempo real: pedidos, faltantes, productividad de carga y lista de despacho."
+    },
+    {
+      "nombre": "Bolsa de trabajo",
+      "empresa": "Azanza y Asociados",
+      "descripcion": "Portal para publicar vacantes y administrar candidatos. Fue mi primer proyecto con Django.",
+      "tecnologias": ["Python", "Django"]
+    }
+  ],
+  "habilidades": {
+    "lenguajes": ["Python", "SQL", "JavaScript"],
+    "backend": ["FastAPI", "Django", "Flask", "AWS Chalice", "SQLAlchemy", "Pydantic"],
+    "datos": ["PostgreSQL", "SQL Server", "MySQL", "Oracle", "MongoDB", "Pandas"],
+    "herramientas": ["AWS SQS", "Docker", "CI/CD", "SonarQube", "Linux", "Git", "Pytest"],
+    "ia": ["Claude Code", "OpenCode", "Gemini", "RAG", "pgvector", "LangChain"],
+    "dominio": ["CFDI", "SAT", "IVA", "ISR", "nómina", "pagos con Stripe"]
+  },
+  "educacion": {
+    "titulo": "Ingeniería en Sistemas Computacionales",
+    "institucion": "Instituto Tecnológico de Tlaxiaco",
+    "inicio": 2008,
+    "fin": 2013
+  },
+  "idiomas": { "español": "nativo", "inglés": "lectura de documentación técnica" }
+}

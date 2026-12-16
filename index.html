@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Luis Alonso López, desarrollador backend senior</title>
+  <meta name="description" content="Desarrollador backend senior en Python y PostgreSQL. Sistemas que procesan millones de registros, calculan impuestos y cobran suscripciones.">
+  <meta property="og:title" content="Luis Alonso López, desarrollador backend senior">
+  <meta property="og:description" content="Sistemas que procesan millones de registros, calculan impuestos y cobran suscripciones.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alonso-08.github.io/miportafolio/">
+  <meta property="og:image" content="https://alonso-08.github.io/miportafolio/img/vista-previa.png">
+  <meta name="theme-color" content="#ffd43b">
+  <link rel="canonical" href="https://alonso-08.github.io/miportafolio/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/app.js" type="module"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+
+  <header class="barra">
+    <a class="marca" href="#contenido">Luis Alonso López</a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#sistemas">Sistemas</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="portada">
+      <div>
+        <h1>Construyo sistemas que calculan impuestos y cobran suscripciones.</h1>
+        <p class="entrada">Soy desarrollador backend senior en Python y PostgreSQL. He trabajado con facturas del SAT, la app de Coppel y los centros de distribución de OXXO.</p>
+        <p class="acciones">
+          <a class="boton" href="CV-Luis-Alonso-Lopez.pdf">Ver CV en PDF</a>
+          <a href="https://www.linkedin.com/in/luis-alonso-l%C3%B3pez-97618680">LinkedIn</a>
+          <a href="https://wa.me/523325726091?text=Hola%2C%20Luis.%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20platicar%20contigo.">WhatsApp</a>
+          <a href="mailto:luis.alonsoll89@gmail.com">Correo</a>
+        </p>
+      </div>
+      <img class="retrato" src="img/mifoto.jpeg" width="400" height="400" alt="Luis Alonso López">
+    </section>
+
+    <ul class="cifras">
+      <li><strong>12 años</strong> en sistemas y desarrollo de software</li>
+      <li><strong>Millones</strong> de registros en plataformas fiscales</li>
+      <li><strong>1.<sup>er</sup> lugar</strong> nacional en la feria de talentos de Femsa</li>
+    </ul>
+
+    <div id="proyectos">
+      <article class="proyecto statifa">
+        <header>
+          <h2>Statifa</h2>
+          <p class="entrada">Mi plataforma de estadística de fútbol, en producción. El motor que calcula las probabilidades de cada partido también es mío. <a href="https://statifa.com">statifa.com</a></p>
+        </header>
+
+        <form class="predictor" id="predictor" aria-labelledby="predictor-titulo" hidden>
+          <div class="controles">
+            <h3 id="predictor-titulo">Mueve la fuerza de cada equipo</h3>
+            <label for="fuerza-local">Local <output id="valor-local" for="fuerza-local">1500</output></label>
+            <input type="range" id="fuerza-local" min="1300" max="1700" step="10" value="1500">
+            <label for="fuerza-visitante">Visitante <output id="valor-visitante" for="fuerza-visitante">1500</output></label>
+            <input type="range" id="fuerza-visitante" min="1300" max="1700" step="10" value="1500">
+            <label class="casilla"><input type="checkbox" id="localia" checked> Contar la ventaja de jugar en casa</label>
+            <div class="reparto" id="reparto" role="status"></div>
+            <p class="lectura" id="lectura"></p>
+          </div>
+          <div class="marcadores">
+            <table>
+              <caption>Probabilidad de cada marcador, en %</caption>
+              <tbody id="marcadores"></tbody>
+            </table>
+          </div>
+          <p class="nota">Versión simplificada con valores de ejemplo, no los del motor real.</p>
+        </form>
+
+        <div class="caso">
+          <p><strong>El problema</strong> La versión anterior de mi modelo daba, en promedio, cerca de 37% tanto al local como al visitante. En la realidad, el local gana entre 40% y 49% de los partidos.</p>
+          <p><strong>La decisión</strong> Agregué la ventaja de local de cada liga y un ranking ELO que no se reinicia en cada temporada. También evalué una librería externa, y preferí corregir mi modelo sin sumar dependencias.</p>
+          <p><strong>El resultado</strong> Con los partidos de la temporada 2025, el error de predicción (RPS) bajó en las seis ligas que medí. En La Liga y la Liga MX bajó cerca de 6%.</p>
+        </div>
+
+        <div class="lado">
+          <a class="captura" href="img/statifa.webp"><img src="img/statifa.webp" width="1400" height="738" alt="Calendario de partidos de la Liga MX en Statifa" loading="lazy"></a>
+          <div>
+            <h3>Del historial a la probabilidad</h3>
+            <ol class="pasos">
+              <li><strong>Goles recientes:</strong> cuántos anota y recibe cada equipo.</li>
+              <li><strong>Ventaja de local:</strong> se mide en cada liga con sus propios resultados.</li>
+              <li><strong>Fuerza ELO:</strong> un ranking como el del ajedrez.</li>
+              <li><strong>Marcadores:</strong> Poisson calcula cada uno y Dixon-Coles corrige los más bajos.</li>
+              <li><strong>Contraste:</strong> el resultado se compara con lo que estima el mercado.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="resto">Alrededor del motor hay una API en FastAPI y PostgreSQL, una app en Angular, suscripciones con Stripe y más de 200 pruebas automatizadas. Programé los reintentos de cobro para el 15 y el último día del mes, cuando se paga la quincena en México.</p>
+      </article>
+
+      <article class="proyecto vial">
+        <header>
+          <h2>Mi Abogado Vial</h2>
+          <p class="entrada">Asistente legal con IA para dudas de tránsito. Es un prototipo y no sustituye a un abogado.</p>
+        </header>
+        <div class="lado">
+          <svg class="esquema" viewBox="0 0 580 450" role="img" aria-label="Esquema: la pregunta se compara con los fragmentos de ley y se usan los tres más cercanos"><circle class="halo" cx="300" cy="244" r="94"/><circle class="lejos" cx="60" cy="70" r="8"/><circle class="lejos" cx="112" cy="122" r="8"/><circle class="lejos" cx="48" cy="160" r="8"/><circle class="lejos" cx="96" cy="214" r="8"/><circle class="lejos" cx="170" cy="64" r="8"/><circle class="lejos" cx="228" cy="92" r="8"/><circle class="lejos" cx="70" cy="296" r="8"/><circle class="lejos" cx="132" cy="330" r="8"/><circle class="lejos" cx="44" cy="368" r="8"/><circle class="lejos" cx="196" cy="372" r="8"/><circle class="lejos" cx="388" cy="62" r="8"/><circle class="lejos" cx="438" cy="110" r="8"/><circle class="lejos" cx="470" cy="66" r="8"/><circle class="lejos" cx="512" cy="150" r="8"/><circle class="lejos" cx="470" cy="196" r="8"/><circle class="lejos" cx="524" cy="250" r="8"/><circle class="lejos" cx="330" cy="84" r="8"/><circle class="lejos" cx="500" cy="330" r="8"/><circle class="lejos" cx="440" cy="372" r="8"/><circle class="lejos" cx="368" cy="398" r="8"/><circle class="lejos" cx="268" cy="404" r="8"/><circle class="lejos" cx="530" cy="400" r="8"/><line x1="300" y1="244" x2="258" y2="190"/><line x1="300" y1="244" x2="356" y2="214"/><line x1="300" y1="244" x2="286" y2="300"/><circle class="cerca" cx="258" cy="190" r="13"/><circle class="cerca" cx="356" cy="214" r="13"/><circle class="cerca" cx="286" cy="300" r="13"/><circle class="pregunta" cx="300" cy="244" r="17"/><text x="324" y="262">Tu pregunta</text><text x="212" y="138">Los más cercanos</text><text x="24" y="34">Fragmentos de documentos legales</text></svg>
+          <div class="caso">
+            <p><strong>El problema</strong> Un modelo de lenguaje puede inventar un artículo de ley y sonar muy seguro.</p>
+            <p><strong>La decisión</strong> Antes de responder, el sistema busca en documentos legales los fragmentos más cercanos a la pregunta. La respuesta se redacta con base en ellos (RAG).</p>
+            <p><strong>Cómo lo hice</strong> Con agentes de IA, a partir de una especificación técnica.</p>
+          </div>
+        </div>
+        <ol class="flujo" aria-label="Cómo responde Mi Abogado Vial"><li>Pregunta</li><li>pgvector</li><li>Fragmentos de ley</li><li>Gemini</li><li>Respuesta</li></ol>
+      </article>
+
+      <article class="proyecto boda">
+        <header>
+          <h2>Mi Boda</h2>
+          <p class="entrada">Invitación digital y gestión de invitados por WhatsApp. La usé en mi propia boda, en 2023.</p>
+        </header>
+        <div class="lado">
+          <div class="caso">
+            <p><strong>El problema</strong> Confirmar a 200 invitados y acomodarlos en mesas, sin llevar la lista a mano.</p>
+            <p><strong>La decisión</strong> Cada invitado recibe por WhatsApp un código único y con él confirma en la invitación web. Los mensajes salen con la API de Meta.</p>
+            <p><strong>El resultado</strong> El panel mostraba confirmados, pendientes y cupo por mesa, y enviaba a cada quien su lugar.</p>
+          </div>
+          <a class="captura" href="img/boda.webp"><img src="img/boda.webp" width="1000" height="912" alt="Invitación web de la boda, con los lugares tapados" loading="lazy"></a>
+        </div>
+        <ol class="flujo" aria-label="Cómo confirma un invitado"><li>Panel en Flask</li><li>WhatsApp</li><li>Código único</li><li>Confirmación</li><li>Mesa</li></ol>
+      </article>
+    </div>
+
+    <section id="sistemas">
+      <h2>Sistemas para OXXO y Azanza</h2>
+      <p class="entrada">Aplicaciones web que desarrollé entre 2014 y 2021. Los datos internos están tapados.</p>
+      <div class="galeria">
+        <article class="sistema destacado">
+          <div class="capturas"><a class="captura" href="img/insumos-lista.webp"><img src="img/insumos-lista.webp" width="1400" height="668" alt="Lista de insumos con alerta de existencia mínima; proveedores y cantidades tapados" loading="lazy"></a><a class="captura" href="img/insumos-alta.webp"><img src="img/insumos-alta.webp" width="1400" height="685" alt="Formulario para dar de alta un insumo" loading="lazy"></a></div>
+          <div><h3>Control de insumos</h3><p class="empresa">Femsa Comercio (OXXO)</p><p class="premio">Primer lugar nacional en la feria de talentos. Implementado en 5 centros de distribución.</p><p>Inventario, solicitudes, proveedores y órdenes de compra en un solo lugar, con alerta cuando un insumo baja de su mínimo. Reemplazó un control que se llevaba a mano.</p><p class="tec">Python, Django, JavaScript y SQL Server</p></div>
+        </article>
+        <article class="sistema">
+          <div class="capturas"><a class="captura" href="img/citas-ordenes.webp"><img src="img/citas-ordenes.webp" width="1400" height="680" alt="Órdenes de compra y citas asignadas, con claves y cantidades tapadas" loading="lazy"></a></div>
+          <div><h3>Citas automáticas para proveedores</h3><p class="empresa">Femsa Comercio (OXXO)</p><p>Un algoritmo encuentra fecha y hora para cada entrega y la asigna a un muelle. Lee y escribe en dos bases de datos distintas.</p><p class="tec">Python, Django, SQL Server y Oracle</p></div>
+        </article>
+        <article class="sistema">
+          <div class="capturas"><a class="captura" href="img/accidentes-tablero.webp"><img src="img/accidentes-tablero.webp" width="1400" height="660" alt="Tablero de eventos por área, con las cifras tapadas" loading="lazy"></a></div>
+          <div><h3>Registro de accidentes</h3><p class="empresa">Femsa Comercio (OXXO)</p><p>Registro de accidentes e incidentes laborales, con un tablero de estadísticas por área y salida a Excel.</p><p class="tec">Python, Django y JavaScript</p></div>
+        </article>
+        <article class="sistema">
+          <div class="capturas"><a class="captura" href="img/utilerias.webp"><img src="img/utilerias.webp" width="1400" height="538" alt="Formulario de productividad de carga del portal interno" loading="lazy"></a></div>
+          <div><h3>Utilerías del centro de distribución</h3><p class="empresa">Femsa Comercio (OXXO)</p><p>Portal interno para registrar la operación y consultarla en tiempo real: pedidos, faltantes, productividad de carga y lista de despacho.</p></div>
+        </article>
+        <article class="sistema">
+          <div class="capturas"><a class="captura" href="img/azanza.webp"><img src="img/azanza.webp" width="1400" height="700" alt="Buscador de empleos y últimas ofertas publicadas" loading="lazy"></a></div>
+          <div><h3>Bolsa de trabajo</h3><p class="empresa">Azanza y Asociados</p><p>Portal para publicar vacantes y administrar candidatos. Fue mi primer proyecto con Django.</p><p class="tec">Python y Django</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <h2>Experiencia</h2>
+      <ol class="empleos">
+        <li>
+          <p class="anios">2025 - 2026</p>
+          <div><h3>Siigo</h3><p class="puesto">Desarrollador Backend Senior</p>
+          <p>Exportación masiva de CFDI con AWS SQS: cientos de miles de registros en menos de un minuto. Optimicé el cálculo de deducciones de ISR.</p></div>
+        </li>
+        <li>
+          <p class="anios">2023 - 2025</p>
+          <div><h3>EzAudita</h3><p class="puesto">Python Developer Senior</p>
+          <p>Plataforma de auditoría fiscal con millones de registros. Tablas particionadas en PostgreSQL y descarga del SAT por bloques. Siigo la compró en 2025.</p></div>
+        </li>
+        <li>
+          <p class="anios">2022 - 2024</p>
+          <div><h3>Coppel</h3><p class="puesto">Desarrollador Backend</p>
+          <p>Microservicios en Python para la app de Coppel, con pruebas, SonarQube y CI/CD.</p></div>
+        </li>
+        <li>
+          <p class="anios">2021 - 2022</p>
+          <div><h3>Beliveo Corporation</h3><p class="puesto">MIS Specialist</p>
+          <p>Reportes, tableros y descargas automatizadas con Python, Selenium y MySQL.</p></div>
+        </li>
+        <li>
+          <p class="anios">2016 - 2021</p>
+          <div><h3>Femsa Comercio (OXXO)</h3><p class="puesto">Analista de Sistemas</p>
+          <p>Primer lugar nacional en la feria de talentos por una aplicación de control de insumos que se implementó en 5 centros de distribución. También hice otros <a href="#sistemas">sistemas internos</a>.</p></div>
+        </li>
+        <li>
+          <p class="anios">2014 - 2016</p>
+          <div><h3>Azanza y Asociados</h3><p class="puesto">Analista de Tecnologías de la Información</p>
+          <p>Bolsa de trabajo de la empresa, con Python y Django.</p></div>
+        </li>
+      </ol>
+      <div class="trabajo">
+        <h3>Cómo trabajo con IA</h3>
+        <p>Uso agentes como Claude Code y OpenCode a partir de una especificación escrita. Reviso lo que proponen y lo pruebo antes de integrarlo.</p>
+      </div>
+    </section>
+
+    <section id="api">
+      <div>
+        <h2>Mi CV también responde por API</h2>
+        <p class="entrada">Prueba desde aquí o desde tu terminal.</p>
+      </div>
+      <div class="terminal">
+        <div class="comando">
+          <code id="comando">curl https://alonso-08.github.io/miportafolio/api/cv.json</code>
+          <button type="button" id="copiar" hidden>Copiar</button>
+        </div>
+        <div class="consultas" id="consultas" role="group" aria-label="Parte del CV que quieres consultar" hidden>
+          <button type="button" data-clave="proyectos" aria-pressed="true">proyectos</button>
+          <button type="button" data-clave="sistemas" aria-pressed="false">sistemas</button>
+          <button type="button" data-clave="experiencia" aria-pressed="false">experiencia</button>
+          <button type="button" data-clave="habilidades" aria-pressed="false">habilidades</button>
+          <button type="button" data-clave="contacto" aria-pressed="false">contacto</button>
+        </div>
+        <pre id="respuesta" tabindex="0" aria-label="Respuesta de la API"><a href="api/cv.json">Abrir cv.json</a></pre>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2>¿Pagos, facturación o muchos datos?</h2>
+      <p class="entrada">Cuéntame qué necesitas construir.</p>
+      <p class="acciones"><a class="boton" href="https://wa.me/523325726091?text=Hola%2C%20Luis.%20Vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20platicar%20contigo.">Escríbeme por WhatsApp</a></p>
+      <p><a class="correo" href="mailto:luis.alonsoll89@gmail.com">luis.alonsoll89@gmail.com</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Zapopan, Jalisco, México</p>
+    <p><a href="https://www.linkedin.com/in/luis-alonso-l%C3%B3pez-97618680">LinkedIn</a> <a href="https://github.com/alonso-08">GitHub</a> <a href="https://github.com/alonso-08/miportafolio">Código de esta página</a></p>
+  </footer>
+
+  <dialog id="visor" aria-label="Imagen ampliada">
+    <form method="dialog"><button>Cerrar</button></form>
+    <img id="visor-imagen" src="img/statifa.webp" alt="">
+    <p id="visor-texto"></p>
+  </dialog>
+</body>
+</html>
